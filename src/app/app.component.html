@@ -1,0 +1,188 @@
+
+<!-- <mat-tab-group>
+  <mat-tab label="First"> Content 1 </mat-tab>
+  <mat-tab label="Second"> Content 2 </mat-tab>
+  <mat-tab label="Third"> Content 3 </mat-tab>
+</mat-tab-group> -->
+
+
+<nav mat-tab-nav-bar [tabPanel]="tabPanel">
+  @for (link of links; track link) {
+    <a mat-tab-link
+      routerLink="{{ link.url }}"
+      (click)="activeLink = link.name"
+      [active]="activeLink == link.name"> {{ link.name }} </a>
+  }
+  <!-- <a mat-tab-link disabled>Disabled Link</a> -->
+</nav>
+<!-- <button routerLink="/practise1">Practise1</button>
+<button routerLink="/practise2">Practise2</button>
+<button routerLink="/practise3">Practise3</button> -->
+<mat-tab-nav-panel #tabPanel>
+  <router-outlet></router-outlet>
+</mat-tab-nav-panel>
+<!--
+<button matButton="elevated" class="example-action-button" (click)="addLink()">
+  Add link
+</button> --><h1>HTML練習</h1>
+<textarea class="sevenCss">我是文字輸入框</textarea>
+<br>
+<ul><!--在前面加點-->
+  <li><input type="text" /></li>
+  <br>
+  <li><input type="checkbox" /></li>
+  <br>
+</ul>
+<ol><!--在前面加數字-->
+  <li><input type="file" /></li>
+  <br>
+  <li><input type="radio" /></li>
+  <br>
+</ol>
+<button >我是按鈕Button</button>
+<br>
+<img src="https://hansiangpets.com.tw/wp-content/uploads/migra/blog/e1c708359f7d612d085977d057f3965b8ae1e436.jpg" class="photoCss">
+<div class="tableCss">
+  <div>
+    <div class="tableCss">姓名</div>
+    <div class="tableCss">數學</div>
+    <div class="tableCss">英文</div>
+  </div>
+  <div>
+    <div class="tableCss">小明</div>
+    <div class="tableCss">90</div>
+    <div class="tableCss">85</div>
+  </div>
+  <div>
+    <div class="tableCss">小華</div>
+    <div class="tableCss">70</div>
+    <div class="tableCss">95</div>
+  </div>
+</div>
+<br><br><br><br>
+<!--分成左右兩邊-->
+<div class="displayCss">
+  <div>
+    <h1>XXX</h1>
+    <h4>我是個正在學Angular的新手</h4>
+    <img src="https://hansiangpets.com.tw/wp-content/uploads/migra/blog/e1c708359f7d612d085977d057f3965b8ae1e436.jpg" class="photoCss">
+    <h3>關於我</h3>
+    <h5>我沒什麼野心，只想平穩地過生活</h5>
+    <h3>我的興趣</h3>
+    <ul>
+      <li><h5>看影片</h5></li>
+      <li><h5>看小說</h5></li>
+      <li><h5>慢跑</h5></li>
+    </ul>
+  </div>
+  <div>
+    <h1>聯絡我</h1>
+    <div>Email:<a href="xxxxxxxx@gmail.com">xxxxxxxxgmail.com</a></div><br>
+    <div>喜歡的網站:<a href="youtube.com">youtube</a></div><br>
+    <h1>我的作品</h1><br>
+    <div class="tableCss">
+      <div>
+        <div class="tableCss">專案名稱</div>
+        <div class="tableCss">個人網頁</div>
+        <div class="tableCss">待完成專案</div>
+      </div>
+      <div>
+        <div class="tableCss">簡介</div>
+        <div class="tableCss">用angular做的第一個網頁</div>
+        <div class="tableCss">持續增加中...</div>
+      </div>
+    </div><br><br><br>
+    <h2>留言給我</h2>
+    <h3>姓名:<input type="text" /></h3>
+    <h3>留言:<textarea class="sevenCss"></textarea></h3>
+    <button>送出</button>
+  </div>
+</div>
+
+<div class="displayCss1">
+  <img src="https://hansiangpets.com.tw/wp-content/uploads/migra/blog/e1c708359f7d612d085977d057f3965b8ae1e436.jpg" class="photoCss">
+  <img src="https://hansiangpets.com.tw/wp-content/uploads/migra/blog/e1c708359f7d612d085977d057f3965b8ae1e436.jpg" class="photoCss1">
+</div>
+<div class="divCss"></div>
+<input class="inputCss" type="text"/>
+<button class="buttonCss">button</button>
+
+<div class="backgroundCss">
+  <h1>登入</h1>
+  <div>帳號:<input class="inputCss1" type="text"/></div><br>
+  <div>密碼:<input class="inputCss1" type="text"/></div><br>
+
+  <button class="buttonCss1">登入</button>
+</div>
+<div class="topText"></div>
+
+<div>
+  <div class="displayCss2">
+    <div class="flexitem1">Flex item 1</div>
+    <div class="flexitem2">Flex item 2</div>
+    <div class="flexitem3">Flex item 3</div>
+    <div class="flexitem4">Flex item 4</div>
+    <div class="flexitem5">Flex item 5</div>
+  </div>
+  <div class="displayCss2">
+    <div class="flexitem5">Flex item 5</div>
+    <div class="flexitem4">Flex item 4</div>
+    <div class="flexitem3">Flex item 3</div>
+    <div class="flexitem2">Flex item 2</div>
+    <div class="flexitem1">Flex item 1</div>
+</div>
+</div><br>
+
+<div class="topContent">複習</div>
+
+<div class="blockCss1">
+  <div class="blockCss2">
+    <div class="blockCss3"></div>
+  </div>
+</div>
+<br><br>
+<h1>{{ tsetTitle }}</h1>
+<h3>{{ testContent }}</h3>
+<img  style="width: 200px;"  [src]="photo">
+<br><br>
+<button (click)="change('https://cdn-www.cw.com.tw/article/201810/article-5bd182cf13ebb.jpg')">變換圖片1</button>
+<button (click)="change('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPIOrtN6St7BZmb0Wg9-GkgZ8ATfHMaVe85g&s')">變換圖片2</button>
+
+<br><br>
+
+
+<select [(ngModel)] = 'selectData'>
+  <option value="">--請選擇--</option>
+  <option value="dog">狗</option>
+  <option value="cat">貓</option>
+</select>
+<h3>user choose:{{ selectData }}</h3>
+
+<mat-form-field>
+  <mat-label>Select an option</mat-label>
+  <mat-select [(value)]="selected">
+    <mat-option>None</mat-option>
+    <mat-option value="option1">Option 1</mat-option>
+    <mat-option value="option2">Option 2</mat-option>
+    <mat-option value="option3">Option 3</mat-option>
+  </mat-select>
+</mat-form-field>
+
+<p>You selected: {{selected}}</p>
+
+<div style="width: 300px;">
+  <canvas id="chart"></canvas>
+</div>
+
+@for(chart of chartArray; track $index){
+  <div style="width: 300px;">
+    <canvas id="{{ chart.id }}"></canvas>
+  </div>
+}
+
+<button (click)="openDialog()">確認</button>
+
+<!-- <div class="overlay"></div>
+<mat-spinner></mat-spinner> -->
+
+<h3>標題</h3>

@@ -1,0 +1,80 @@
+<div class="centerCss">
+  <p>此問卷開放時間:<input type="date" [(ngModel)] = 'sDate'>~
+    <input type="date" [(ngModel)] = 'eDate'> </p>
+  <!-- 題型選擇按鈕 -->
+  <button (click)="chooseQuestion('s')">單選題</button>
+  <button (click)="chooseQuestion('m')">多選題</button>
+  <button (click)="chooseQuestion('t')">文字題</button>
+
+  <!-- 題目輸入 -->
+  @if (questionType) {
+    <div>
+
+      <!-- 輸入題目 -->
+      <label>
+        題目:
+        <input type="text" [(ngModel)]="questionText" placeholder="請輸入題目"/>
+      </label>
+
+      <h3>{{ questionText }}</h3>
+
+      <!-- 單選題 -->
+      @if (questionType === 's') {
+        <div>
+          @for (option of options; track option) {
+            <div>
+              <label>
+                <input
+                  type="radio"
+                  name="singleQuestion"
+                  [value]="option"
+                  [(ngModel)]="selectedOption"
+                />
+                {{ option }}
+              </label>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- 多選題 -->
+      @if (questionType === 'm') {
+        <div>
+          @for (option of options; track option) {
+            <div>
+              <label>
+                <input
+                  type="checkbox"
+                  [value]="option"
+                  (change)="toggleMultiple(option, $event)"
+                  [checked]="selectedOptions.includes(option)"
+                />
+                {{ option }}
+              </label>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- 文字題 -->
+      @if (questionType === 't') {
+        <div>
+          <textarea [(ngModel)]="textAnswer" placeholder="請輸入答案" rows="3" cols="30"></textarea>
+        </div>
+      }
+
+      <!-- 新增選項 (僅限單選題、多選題) -->
+      @if (questionType !== 't') {
+        <div>
+          <input type="text" [(ngModel)]="newOption" placeholder="新增選項"/><br><br>
+          <button (click)="addOption()">新增選項</button>
+        </div>
+      }
+
+      <!-- 提交 -->
+      <div>
+        <button (click)="submit()">送出</button>
+      </div>
+    </div>
+  }
+</div>

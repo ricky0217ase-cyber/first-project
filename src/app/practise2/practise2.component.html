@@ -1,0 +1,39 @@
+<h2>{{ quest.title }}</h2>
+<p>開始時間：{{ quest.sDate }}</p>
+<p>結束時間：{{ quest.eDate }}</p>
+<p>{{ quest.explain }}</p>
+
+@for (q of quest.questArray; track q.questId) {
+  <div class="question">
+    <h3>
+      {{ q.questName }}
+      @if (q.need) {
+        <span style="color:red;">*</span>
+      }
+    </h3>
+
+    <!-- 多選題 -->
+    @if (q.type === 'Q') {
+      @for (opt of q.options; track opt.code) {
+        <label>
+          <input type="checkbox" [value]="opt.code"> {{ opt.optionName }}
+        </label><br>
+      }
+    }
+
+    <!-- 單選題 -->
+    @if (q.type === 'M') {
+      @for (opt of q.options; track opt.code) {
+        <label>
+          <input type="radio" [name]="'quest' + q.questId" [value]="opt.code">
+          {{ opt.optionName }}
+        </label><br>
+      }
+    }
+
+    <!-- 文字輸入題 -->
+    @if (q.type === 'T') {
+      <textarea rows="3" cols="40" placeholder="請輸入答案"></textarea>
+    }
+  </div>
+}
